@@ -253,10 +253,10 @@ button:focus-visible {
     font-weight: 650;
 }
 
-/* auto-fit: quatro colunas no computador, duas no tablet e uma no celular */
+/* auto-fit: cinco colunas no computador, três no tablet e uma no celular */
 .destaques__lista {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     gap: 1.5rem 2rem;
     margin: 0;
     padding: 0;
