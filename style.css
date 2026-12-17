@@ -1,16 +1,32 @@
 /* ==========================================================================
-   Estilos próprios do portfólio, complementares ao Bootstrap 5.3.
+   Estilos próprios do portfólio, complementares ao Bootstrap 5.3 (tema escuro).
    Nomes de classe no padrão BEM: bloco__elemento
    ========================================================================== */
 
 /* Variáveis: para mudar a identidade visual, altere as cores só aqui */
 :root {
-    --cor-azul: #1f3f96;
-    --cor-azul-escuro: #14265c;
-    --cor-azul-claro: #e9eef9;
-    --cor-texto: #1c2333;
-    --cor-texto-suave: #535c70;
-    --cor-linha: #d5dbe8;
+    --cor-fundo: #0c0e1a;
+    --cor-superficie: #141729;
+    --cor-superficie-alta: #1b1f36;
+    --cor-linha: #2a3050;
+    --cor-titulo: #f5f6fc;
+    --cor-texto: #c3c8dc;
+    --cor-azul: #7fa6ff;
+    --cor-roxo: #b79dff;
+    --cor-botao: #5850e6;
+    --cor-botao-hover: #6a63f0;
+    --raio: .75rem;
+    --espaco-secao: clamp(4rem, 9vw, 7rem);
+}
+
+/* O seletor com atributo é necessário para vencer o tema escuro do Bootstrap */
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--cor-fundo);
+    --bs-body-color: var(--cor-texto);
+    --bs-body-font-family: "Archivo", system-ui, sans-serif;
+    --bs-body-line-height: 1.65;
+    --bs-heading-color: var(--cor-titulo);
+    color-scheme: dark;
 }
 
 /* Rolagem suave só para quem não pediu menos movimento no sistema */
@@ -18,224 +34,455 @@
     html { scroll-behavior: smooth; }
 }
 
-body {
-    font-family: "Archivo", system-ui, sans-serif;
-    color: var(--cor-texto);
-    line-height: 1.65;
-}
-
 /* Compensa o menu fixo, para ele não cobrir o título ao clicar em uma âncora */
-[id] { scroll-margin-top: 4.5rem; }
+section[id] { scroll-margin-top: 4rem; }
+
+h1, h2, h3 {
+    font-stretch: 115%;
+    text-wrap: balance;
+}
 
 /* Contorno visível para quem navega pelo teclado */
 a:focus-visible,
 button:focus-visible {
-    outline: 3px solid #f0a92b;
+    outline: 3px solid #ffc661;
     outline-offset: 3px;
+    box-shadow: none;
 }
 
 .pular-link {
     position: absolute;
     z-index: 1100;
     padding: .75rem 1rem;
+    color: var(--cor-fundo);
     background: #fff;
 }
 
 /* ---------- Botões: o Bootstrap 5.3 permite trocar as cores por variáveis ---------- */
 .btn {
-    --bs-btn-font-weight: 600;
-    --bs-btn-border-radius: .375rem;
+    --bs-btn-font-weight: 650;
+    --bs-btn-font-size: .875rem;
+    --bs-btn-padding-x: 1.125rem;
+    --bs-btn-padding-y: .7rem;
+    --bs-btn-border-radius: .5rem;
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    transition: color .18s, background-color .18s, border-color .18s, transform .18s;
 }
 
-.btn-lg { --bs-btn-font-size: 1.0625rem; --bs-btn-padding-y: .7rem; }
+.btn-lg {
+    --bs-btn-font-size: .9375rem;
+    --bs-btn-padding-x: 1.5rem;
+    --bs-btn-padding-y: .9rem;
+}
 
 .btn-primary {
-    --bs-btn-bg: var(--cor-azul);
-    --bs-btn-border-color: var(--cor-azul);
-    --bs-btn-hover-bg: var(--cor-azul-escuro);
-    --bs-btn-hover-border-color: var(--cor-azul-escuro);
-    --bs-btn-active-bg: var(--cor-azul-escuro);
-    --bs-btn-active-border-color: var(--cor-azul-escuro);
+    --bs-btn-bg: var(--cor-botao);
+    --bs-btn-border-color: var(--cor-botao);
+    --bs-btn-hover-bg: var(--cor-botao-hover);
+    --bs-btn-hover-border-color: var(--cor-botao-hover);
+    --bs-btn-active-bg: var(--cor-botao);
+    --bs-btn-active-border-color: var(--cor-botao);
 }
 
-.btn-outline-primary {
-    --bs-btn-color: var(--cor-azul);
-    --bs-btn-border-color: var(--cor-azul);
-    --bs-btn-hover-bg: var(--cor-azul);
+.btn-outline-light {
+    --bs-btn-border-color: #59618a;
+    --bs-btn-hover-color: var(--cor-titulo);
+    --bs-btn-hover-bg: var(--cor-superficie-alta);
     --bs-btn-hover-border-color: var(--cor-azul);
-    --bs-btn-active-bg: var(--cor-azul);
+    --bs-btn-active-color: var(--cor-titulo);
+    --bs-btn-active-bg: var(--cor-superficie-alta);
     --bs-btn-active-border-color: var(--cor-azul);
 }
 
-.contato .btn-light { --bs-btn-color: var(--cor-azul-escuro); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover { transform: translateY(-2px); }
+}
 
 /* ---------- Cabeçalho ---------- */
 .cabecalho {
-    background: #fff;
+    background: var(--cor-fundo);
     border-bottom: 1px solid var(--cor-linha);
 }
 
 .cabecalho .navbar {
-    --bs-navbar-brand-color: var(--cor-azul-escuro);
+    --bs-navbar-brand-color: var(--cor-titulo);
     --bs-navbar-brand-hover-color: var(--cor-azul);
-    --bs-navbar-color: var(--cor-texto-suave);
-    --bs-navbar-hover-color: var(--cor-azul);
+    --bs-navbar-color: var(--cor-texto);
+    --bs-navbar-hover-color: var(--cor-titulo);
     --bs-navbar-active-color: var(--cor-azul);
-    --bs-navbar-nav-link-padding-x: .85rem;
+    --bs-navbar-nav-link-padding-x: .95rem;
 }
 
-.cabecalho .nav-link.active { font-weight: 600; }
+.cabecalho .navbar-brand {
+    font-weight: 700;
+    font-stretch: 115%;
+}
+
+.cabecalho .nav-link { font-weight: 500; }
+
+/* Abaixo de 992px o menu abre por cima da página, sem empurrar o conteúdo.
+   Assim a âncora escolhida não sai do lugar enquanto o menu se fecha */
+@media (max-width: 991.98px) {
+    .cabecalho .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        padding: .5rem 1rem 1rem;
+        background: var(--cor-fundo);
+        border-bottom: 1px solid var(--cor-linha);
+    }
+
+    .cabecalho .nav-link { padding-block: .75rem; }
+}
 
 /* ---------- Apresentação ---------- */
-.apresentacao {
-    padding-block: clamp(2.5rem, 7vw, 5.5rem);
-    background: var(--cor-azul-claro);
-}
+.apresentacao { padding-block: clamp(3rem, 7vw, 6rem); }
 
 /* clamp(mínimo, ideal, máximo): a fonte acompanha a tela sem media query */
 .apresentacao__titulo {
-    max-width: 12ch;
+    margin-bottom: .75rem;
     font-size: clamp(2.5rem, 6.2vw, 4.75rem);
-    font-weight: 700;
+    font-weight: 750;
     line-height: 1.02;
     letter-spacing: -.025em;
-    color: var(--cor-azul-escuro);
 }
 
 .apresentacao__cargo {
-    margin: 1.25rem 0 .5rem;
-    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
     font-weight: 600;
     color: var(--cor-azul);
 }
 
-.apresentacao__texto {
-    max-width: 46ch;
-    font-size: 1.125rem;
+.apresentacao__frase {
+    max-width: 34ch;
+    margin-bottom: .75rem;
+    font-size: clamp(1.1875rem, 1.8vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--cor-titulo);
 }
 
-/* Moldura da foto: esconde o que passa da borda (overflow) e mantém a proporção 4:5 */
+.apresentacao__texto {
+    max-width: 56ch;
+    margin-bottom: 2rem;
+    font-size: 1.0625rem;
+}
+
+/* Bloco roxo deslocado atrás da foto */
 .apresentacao__foto {
     position: relative;
-    overflow: hidden;
-    width: 100%;
-    max-width: 22rem;
-    margin-inline: auto;
-    aspect-ratio: 4 / 5;
-    border-radius: .75rem;
+    width: calc(100% - 1rem);
+    max-width: 23rem;
+    margin: 0 1rem 1rem auto;
 }
 
-/* Amplia e desloca a foto para centralizar o rosto.
-   Ao trocar por um retrato já enquadrado, use apenas:
-   width: 100%; height: 100%; object-fit: cover; */
-.apresentacao__foto img {
-    position: absolute;
-    top: -16.5%;
-    left: -52%;
-    width: 156.5%;
-    height: auto;
-}
-
-/* ---------- Seções de conteúdo ---------- */
-.secao { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
-
-/* Linha divisória somente entre seções vizinhas */
-.secao + .secao > .container::before {
+.apresentacao__foto::before {
     content: "";
-    display: block;
-    margin-bottom: clamp(2.75rem, 6vw, 4.5rem);
-    border-top: 1px solid var(--cor-linha);
+    position: absolute;
+    inset: 1rem -1rem -1rem 1rem;
+    background: linear-gradient(160deg, #3d62d8, #7a4fe0);
+    border-radius: var(--raio);
 }
-.secao + .secao { padding-top: 0; }
+
+.apresentacao__foto img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-radius: var(--raio);
+}
+
+@media (max-width: 767.98px) {
+    .apresentacao__foto { max-width: 18rem; margin-left: 0; }
+}
+
+/* ---------- Links com ícone (redes e contato) ---------- */
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.5rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 2.75rem; /* área de toque confortável no celular */
+    font-weight: 500;
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+.redes a:hover {
+    color: var(--cor-titulo);
+    text-decoration: underline;
+    text-decoration-color: var(--cor-roxo);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .35em;
+}
+
+/* ---------- Seções ---------- */
+.secao { padding-block: var(--espaco-secao); }
+.secao--alternada { background: #101324; }
 
 .secao__titulo {
     margin-bottom: 1.25rem;
-    font-size: 1.625rem;
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
     font-weight: 700;
-    line-height: 1.2;
-    color: var(--cor-azul-escuro);
+    line-height: 1.1;
+    letter-spacing: -.015em;
 }
 
-.secao__texto { font-size: 1.125rem; }
-.secao__texto p { max-width: 62ch; }
+.secao__introducao {
+    max-width: 60ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    font-size: 1.0625rem;
+}
 
-/* ---------- Experiência ---------- */
-.experiencia + .experiencia { margin-top: 2.5rem; }
+/* ---------- Sobre mim ---------- */
+.sobre__texto { max-width: 64ch; font-size: 1.0625rem; }
+.sobre__texto strong { font-weight: 600; color: var(--cor-titulo); }
 
-.experiencia__cargo {
-    margin-bottom: .25rem;
-    font-size: 1.375rem;
+.ficha {
+    margin: 0;
+    padding: 1.75rem;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+}
+
+.ficha dt { font-weight: 600; color: var(--cor-titulo); }
+.ficha dd { margin-bottom: 1.25rem; }
+.ficha dd:last-child { margin-bottom: 0; }
+
+/* ---------- Habilidades ---------- */
+.habilidades__grupo {
+    display: grid;
+    gap: 1rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--cor-linha);
+}
+
+.habilidades__categoria {
+    margin: 0;
+    font-size: 1.125rem;
     font-weight: 600;
 }
 
-.experiencia__empresa { margin-bottom: 0; font-weight: 500; }
-.experiencia__periodo { color: var(--cor-texto-suave); }
-
-.experiencia__lista {
-    max-width: 62ch;
-    margin-bottom: 0;
-    padding-left: 1.25rem;
+.habilidades__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.experiencia__lista li + li { margin-top: .6rem; }
-.experiencia__lista li::marker { color: var(--cor-azul); }
+.tecnologia {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .6rem 1rem .6rem .75rem;
+    font-weight: 500;
+    color: var(--cor-titulo);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-linha);
+    border-radius: .5rem;
+    transition: border-color .18s, background-color .18s;
+}
 
-/* ---------- Conhecimentos ---------- */
-.conhecimentos { margin-bottom: 0; }
-.conhecimentos__grupo + .conhecimentos__grupo { margin-top: 1.25rem; }
-.conhecimentos dt { font-weight: 600; }
-.conhecimentos dd { margin-bottom: 0; color: var(--cor-texto-suave); }
+.tecnologia:hover {
+    background: var(--cor-superficie-alta);
+    border-color: var(--cor-azul);
+}
 
-/* A partir de 992px, área e itens ficam lado a lado */
+.tecnologia img,
+.tecnologia svg {
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    object-fit: contain;
+}
+
+.tecnologia svg {
+    fill: none;
+    stroke: var(--cor-roxo);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.habilidades__outros { margin: 0; align-self: center; }
+
 @media (min-width: 992px) {
-    .conhecimentos__grupo {
-        display: grid;
-        grid-template-columns: 15rem 1fr;
+    .habilidades__grupo {
+        grid-template-columns: 17rem 1fr;
+        align-items: center;
+    }
+}
+
+/* ---------- Projetos ---------- */
+.projetos__categoria {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    color: var(--cor-azul);
+}
+
+.projetos + .projetos__categoria { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+.projeto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio);
+    transition: border-color .2s;
+}
+
+.projeto:hover { border-color: var(--cor-roxo); }
+
+.projeto__imagem {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--cor-linha);
+}
+
+.projeto__imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease-out;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .projeto:hover .projeto__imagem img { transform: scale(1.03); }
+}
+
+.projeto__conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.projeto__nome {
+    margin-bottom: .6rem;
+    font-size: 1.375rem;
+    font-weight: 650;
+}
+
+.projeto__funcionalidades { padding-left: 1.15rem; }
+.projeto__funcionalidades li::marker { color: var(--cor-roxo); }
+
+.projeto__tecnologias {
+    margin-bottom: 1.5rem;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--cor-titulo);
+}
+
+/* margin-top: auto alinha os botões na base de todos os cards da linha */
+.projeto__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: auto;
+}
+
+.projeto__acoes .btn { flex: 1 1 auto; }
+
+/* ---------- Experiência: linha do tempo ---------- */
+.linha-tempo {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2rem;
+    list-style: none;
+}
+
+.linha-tempo::before {
+    content: "";
+    position: absolute;
+    top: .6rem;
+    bottom: 0;
+    left: .4375rem;
+    width: 2px;
+    background: linear-gradient(var(--cor-azul), var(--cor-roxo) 70%, transparent);
+}
+
+.linha-tempo__item { position: relative; }
+.linha-tempo__item + .linha-tempo__item { margin-top: 3rem; }
+
+.linha-tempo__item::before {
+    content: "";
+    position: absolute;
+    top: .4rem;
+    left: -2rem;
+    width: 1rem;
+    height: 1rem;
+    background: var(--cor-fundo);
+    border: 3px solid var(--cor-azul);
+    border-radius: 50%;
+}
+
+.linha-tempo__periodo { margin-bottom: .35rem; font-weight: 500; }
+
+.linha-tempo__cargo {
+    margin-bottom: .2rem;
+    font-size: 1.375rem;
+    font-weight: 650;
+}
+
+.linha-tempo__empresa { margin-bottom: .75rem; font-weight: 500; color: var(--cor-azul); }
+
+.linha-tempo ul { max-width: 64ch; list-style: disc; margin: 0; padding-left: 1.15rem; }
+.linha-tempo ul li + li { margin-top: .4rem; }
+.linha-tempo ul li::marker { color: var(--cor-roxo); }
+
+@media (min-width: 992px) {
+    .linha-tempo { padding-left: 15rem; }
+    .linha-tempo::before { left: 12.4375rem; }
+    .linha-tempo__item::before { left: -3rem; }
+
+    .linha-tempo__periodo {
+        position: absolute;
+        top: .15rem;
+        left: -15rem;
     }
 }
 
 /* ---------- Contato e rodapé ---------- */
-.contato {
-    padding-block: clamp(3rem, 7vw, 5rem);
-    background: var(--cor-azul-escuro);
-    color: #fff;
+.contato__texto {
+    max-width: 44ch;
+    margin-bottom: 2rem;
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    line-height: 1.5;
 }
-
-.contato__titulo {
-    font-size: clamp(1.875rem, 4vw, 2.75rem);
-    font-weight: 700;
-    letter-spacing: -.015em;
-}
-
-.contato__texto { margin-bottom: 1.75rem; font-size: 1.125rem; }
 
 .rodape {
-    padding-block: 1.5rem;
+    padding-block: 1.25rem;
     font-size: .9375rem;
-    color: var(--cor-texto-suave);
+    border-top: 1px solid var(--cor-linha);
 }
 
-/* ---------- Página inicial (index.html) ---------- */
-/* Variação do título para uma frase longa: letra menor e linha mais larga */
-.apresentacao__titulo--frase {
-    max-width: 19ch;
-    font-size: clamp(2.125rem, 4.8vw, 3.75rem);
-    line-height: 1.08;
+.rodape .redes { margin: 0; }
+
+/* ---------- Entrada discreta da apresentação ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .apresentacao__foto { animation: surgir .6s ease-out; }
+
+    @keyframes surgir {
+        from { opacity: 0; transform: translateY(12px); }
+    }
 }
 
-.apresentacao__destaque { color: #2f5fd0; }
-
-.atuacao__titulo {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--cor-azul);
-}
-
-/* Alinha o ícone ao nome da rede social */
-.contato__rede {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-}
-
-.contato__rede:hover { --bs-btn-hover-color: var(--cor-azul-escuro); }
+/* Ícones das redes e do GitHub em branco, independentemente da cor do arquivo */
+.icone-branco { filter: brightness(0) invert(1); }

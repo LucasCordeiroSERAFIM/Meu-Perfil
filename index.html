@@ -1,54 +1,80 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <!-- Essencial para a responsividade: usa a largura real da tela do dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO: título e descrição exibidos nos resultados de busca -->
-    <title>Portfólio de Lucas Serafim Cordeiro | Front-End</title>
-    <meta name="description" content="Portfólio de Lucas Serafim Cordeiro, desenvolvedor Front-End com experiência em sistemas web e na plataforma TOTVS Fluig.">
+    <title>Lucas Serafim Cordeiro | Desenvolvedor Front-End</title>
+    <meta name="description" content="Portfólio de Lucas Serafim Cordeiro, Desenvolvedor Front-End com experiência em JavaScript e TOTVS Fluig e conhecimentos em Angular e TypeScript.">
+    <meta name="author" content="Lucas Serafim Cordeiro">
+    <meta name="theme-color" content="#0c0e1a">
+    <link rel="canonical" href="https://lucascordeiroserafim.github.io/Meu-Perfil/">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
-    <!-- Open Graph: prévia do link ao compartilhar no LinkedIn, WhatsApp etc. -->
+    <!-- Open Graph: prévia do link ao compartilhar no LinkedIn, WhatsApp etc. A imagem exige endereço completo -->
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:title" content="Portfólio de Lucas Serafim Cordeiro">
-    <meta property="og:description" content="Desenvolvedor Front-End com experiência em sistemas web e na plataforma TOTVS Fluig.">
+    <meta property="og:url" content="https://lucascordeiroserafim.github.io/Meu-Perfil/">
+    <meta property="og:title" content="Lucas Serafim Cordeiro | Desenvolvedor Front-End">
+    <meta property="og:description" content="Experiência em JavaScript e TOTVS Fluig, conhecimentos em Angular e TypeScript. Conheça meus projetos.">
+    <meta property="og:image" content="https://lucascordeiroserafim.github.io/Meu-Perfil/images/compartilhamento.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lucas Serafim Cordeiro, Desenvolvedor Front-End">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Fonte do projeto -->
+    <!-- Fonte do projeto. O preconnect adianta a conexão e acelera o carregamento -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..750&amp;display=swap">
 
-    <!-- Bootstrap 5.3 via CDN -->
+    <!-- Bootstrap 5.3 via CDN. O "integrity" garante que o arquivo não foi alterado -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossorigin="anonymous">
 
-    <!-- CSS próprio, compartilhado com about.html: sempre depois do Bootstrap -->
+    <!-- CSS próprio: sempre DEPOIS do Bootstrap, para poder sobrescrevê-lo -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Dados estruturados: ajudam os buscadores a identificar a pessoa e a profissão -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lucas Serafim Cordeiro",
+        "jobTitle": "Desenvolvedor Front-End",
+        "url": "https://lucascordeiroserafim.github.io/Meu-Perfil/",
+        "sameAs": [
+            "https://www.linkedin.com/in/lucas-cordeiro-4a1727116/",
+            "https://github.com/LucasCordeiroSERAFIM"
+        ]
+    }
+    </script>
 </head>
 <body>
     <!-- Acessibilidade: permite a quem navega por teclado pular o menu -->
     <a class="visually-hidden-focusable pular-link" href="#conteudo">Ir para o conteúdo</a>
 
-    <!-- CABEÇALHO: mesmo menu da página about.html. Ao alterar um, altere o outro -->
+    <!-- MENU: fixo no topo; abaixo de 992px (navbar-expand-lg) vira botão "hambúrguer" -->
     <header class="cabecalho sticky-top">
-        <nav class="navbar navbar-expand-md" aria-label="Menu principal">
+        <nav class="navbar navbar-expand-lg" aria-label="Menu principal">
             <div class="container">
-                <a class="navbar-brand fw-bold" href="./index.html">Lucas Cordeiro</a>
+                <a class="navbar-brand" href="#inicio">Lucas Cordeiro</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                         aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="menu">
+                    <!-- O destaque da seção atual é feito no script.js -->
                     <ul class="navbar-nav ms-auto">
-                        <!-- "active" destaca a página atual; aria-current informa o leitor de tela -->
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="./index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./about.html">Sobre mim</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./about.html#experiencia">Experiência</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./about.html#conhecimentos">Conhecimentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#sobre">Sobre mim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#habilidades">Habilidades</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
                         <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
                     </ul>
                 </div>
@@ -56,31 +82,41 @@
         </nav>
     </header>
 
-    <main id="conteudo">
+    <main id="conteudo" tabindex="-1">
 
-        <!-- APRESENTAÇÃO: primeiro as informações, depois a foto.
-             No celular a foto fica abaixo do texto; a partir de 768px, à direita -->
-        <section class="apresentacao">
+        <!-- APRESENTAÇÃO: uma coluna no celular, duas a partir de 768px (col-md-*) -->
+        <section class="apresentacao" id="inicio">
             <div class="container">
                 <div class="row align-items-center gy-5">
                     <div class="col-md-7 col-lg-8">
-                        <h1 class="apresentacao__titulo apresentacao__titulo--frase">
-                            Eleve seu negócio digital a outro nível
-                            <span class="apresentacao__destaque">com um Front-end de qualidade</span>
-                        </h1>
-                        <p class="apresentacao__texto mt-4">
-                            Olá! Sou Lucas Serafim Cordeiro, desenvolvedor Front-End. Crio e mantenho
-                            sistemas web com HTML, CSS e JavaScript.
+                        <!-- Apenas um h1 por página: ajuda o SEO e os leitores de tela -->
+                        <h1 class="apresentacao__titulo">Lucas Serafim Cordeiro</h1>
+                        <p class="apresentacao__cargo">Desenvolvedor Front-End</p>
+                        <p class="apresentacao__frase">Transformando ideias em experiências digitais funcionais e intuitivas.</p>
+                        <p class="apresentacao__texto">
+                            Desenvolvedor Front-End com experiência em desenvolvimento web, JavaScript e
+                            plataforma TOTVS Fluig. Conhecimentos em Angular, TypeScript, HTML, CSS e
+                            qualidade de software.
                         </p>
-                        <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a class="btn btn-primary btn-lg" href="./about.html">Conhecer meu perfil</a>
-                            <a class="btn btn-outline-primary btn-lg" href="#contato">Entrar em contato</a>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a class="btn btn-primary btn-lg" href="#projetos">Ver meus projetos</a>
+                            <!-- Para atualizar o currículo, substitua o PDF mantendo o mesmo nome -->
+                            <a class="btn btn-outline-light btn-lg" href="docs/Curriculo-Lucas-Serafim-Cordeiro.pdf" download>Baixar currículo</a>
                         </div>
+                        <!-- alt vazio: o ícone é decorativo, pois o nome da rede já está escrito ao lado.
+                             target="_blank" abre em nova aba; rel="noopener" protege esta página -->
+                        <ul class="redes" aria-label="Redes e contato">
+                            <li><a href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/" target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/linkedin.png" alt="" width="22" height="22">LinkedIn</a></li>
+                            <li><a href="https://github.com/LucasCordeiroSERAFIM" target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/github.png" alt="" width="22" height="22">GitHub</a></li>
+                            <li><a href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/whatsapp.svg" alt="" width="22" height="22">WhatsApp</a></li>
+                            <!-- E-MAIL: troque SEU-EMAIL pelo endereço profissional e retire os sinais de comentário
+                            <li><a href="mailto:SEU-EMAIL">E-mail</a></li>
+                            -->
+                        </ul>
                     </div>
                     <div class="col-md-5 col-lg-4">
-                        <!-- Atenção à extensão: o arquivo é .jpg (o código antigo chamava .png) -->
                         <div class="apresentacao__foto">
-                            <img src="images/Imagem.jpg" width="1440" height="1440"
+                            <img src="images/lucas-cordeiro.webp" width="720" height="900" fetchpriority="high"
                                  alt="Lucas Serafim Cordeiro sorrindo, com fones de ouvido no pescoço">
                         </div>
                     </div>
@@ -88,51 +124,314 @@
             </div>
         </section>
 
-        <!-- O QUE EU FAÇO: três colunas no computador, empilhadas no celular -->
-        <section class="secao" id="atuacao">
+        <!-- SOBRE MIM -->
+        <section class="secao secao--alternada" id="sobre">
             <div class="container">
-                <h2 class="secao__titulo mb-4">O que eu faço</h2>
-                <div class="row gy-4 gx-lg-5">
-                    <div class="col-md-4">
-                        <h3 class="atuacao__titulo">Interfaces web</h3>
-                        <p class="mb-0">Páginas e sistemas responsivos, com foco em usabilidade e clareza para o usuário.</p>
+                <div class="row gy-5 justify-content-between">
+                    <div class="col-lg-7 sobre__texto">
+                        <h2 class="secao__titulo">Sobre mim</h2>
+                        <p>
+                            Trabalho com <strong>desenvolvimento de sistemas web desde 2019</strong>. Comecei como
+                            programador Angular na Universidade de Sorocaba e, em 2021, entrei na TOTVS,
+                            primeiro com Protheus e depois como Desenvolvedor Front-End.
+                        </p>
+                        <p>
+                            Na plataforma <strong>TOTVS Fluig</strong>, minha experiência é com desenvolvimento de
+                            interfaces, manutenção e evolução de funcionalidades em JavaScript, HTML e CSS. Também
+                            tenho conhecimentos em <strong>Angular, TypeScript</strong>, jQuery e Mustache.
+                        </p>
+                        <p>
+                            Tenho interesse em qualidade de software e boas práticas, como BDD, Jest e testes
+                            exploratórios. Busco desenvolver aplicações funcionais, organizadas e com boa
+                            experiência para o usuário.
+                        </p>
+                        <p class="mb-0">
+                            Antes do desenvolvimento, trabalhei com suporte técnico de hardware, redes e
+                            atendimento ao usuário.
+                        </p>
                     </div>
-                    <div class="col-md-4">
-                        <h3 class="atuacao__titulo">TOTVS Fluig</h3>
-                        <p class="mb-0">Desenvolvimento e manutenção de funcionalidades e interfaces para a plataforma.</p>
-                    </div>
-                    <div class="col-md-4">
-                        <h3 class="atuacao__titulo">Qualidade de software</h3>
-                        <p class="mb-0">Conhecimentos em BDD, testes exploratórios e Jest.</p>
+                    <div class="col-lg-4">
+                        <h3 class="visually-hidden">Formação, idiomas e objetivo</h3>
+                        <dl class="ficha">
+                            <dt>Formação</dt>
+                            <dd>
+                                Bacharelado em Engenharia da Computação<br>
+                                Universidade de Sorocaba, <time datetime="2013">2013</time> – <time datetime="2018">2018</time>
+                            </dd>
+                            <dt>Idiomas</dt>
+                            <dd>Português nativo<br>Inglês intermediário</dd>
+                            <dt>O que busco</dt>
+                            <dd>Oportunidades em desenvolvimento Front-End, Angular ou QA</dd>
+                        </dl>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CONTATO E REDES -->
-        <section class="contato" id="contato">
+        <!-- HABILIDADES: para incluir uma tecnologia, duplique um item <li class="tecnologia"> -->
+        <section class="secao" id="habilidades">
             <div class="container">
-                <h2 class="contato__titulo">Acesse minhas redes</h2>
-                <p class="contato__texto">Estou disponível para falar sobre vagas e projetos em Front-End.</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <!-- alt vazio: o ícone é decorativo, pois o nome da rede já está escrito ao lado -->
-                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/"
-                       target="_blank" rel="noopener"><img src="images/linkedin.png" alt="" width="24" height="24">LinkedIn</a>
-                    <!-- WHATSAPP: wa.me + 55 (Brasil) + DDD + número, só dígitos. "text" é a mensagem inicial -->
-                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
-                       target="_blank" rel="noopener"><img src="images/whatsapp.svg" alt="" width="24" height="24">WhatsApp (15) 99821-2895</a>
-                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://github.com/LucasCordeiroSERAFIM"
-                       target="_blank" rel="noopener"><img src="images/github.png" alt="" width="24" height="24">GitHub</a>
-                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://www.instagram.com/luc4z_c0rd31r0/"
-                       target="_blank" rel="noopener"><img src="images/instagram.png" alt="" width="24" height="24">Instagram</a>
+                <h2 class="secao__titulo mb-4">Habilidades técnicas</h2>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Desenvolvimento Front-End</h3>
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia"><img src="images/tecnologias/html5.svg" alt="" width="26" height="26">HTML5</li>
+                        <li class="tecnologia"><img src="images/tecnologias/css3.svg" alt="" width="26" height="26">CSS3</li>
+                        <li class="tecnologia"><img src="images/tecnologias/javascript.svg" alt="" width="26" height="26">JavaScript</li>
+                        <li class="tecnologia"><img src="images/tecnologias/jquery.svg" alt="" width="26" height="26">jQuery</li>
+                        <li class="tecnologia"><img src="images/tecnologias/bootstrap.svg" alt="" width="26" height="26">Bootstrap</li>
+                    </ul>
                 </div>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Framework e linguagem</h3>
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia"><img src="images/tecnologias/angular.svg" alt="" width="26" height="26">Angular</li>
+                        <li class="tecnologia"><img src="images/tecnologias/typescript.svg" alt="" width="26" height="26">TypeScript</li>
+                        <li class="tecnologia"><img src="images/tecnologias/rxjs.svg" alt="" width="26" height="26">RxJS</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Plataformas e templates</h3>
+                    <!-- Ícones em SVG nesta página são genéricos, não as marcas oficiais -->
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h5A2.5 2.5 0 0 1 17.5 9v5"/></svg>TOTVS Fluig</li>
+                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C6 4 7.5 10.5 4 12c3.500 1.500 2 8 5 8M15 4c3 0 1.500 6.500 5 8-3.500 1.500-2 8-5 8"/></svg>Mustache</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Ferramentas</h3>
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia"><img src="images/tecnologias/git.svg" alt="" width="26" height="26">Git</li>
+                        <li class="tecnologia"><img class="icone-branco" src="images/github.png" alt="" width="26" height="26">GitHub</li>
+                        <li class="tecnologia"><img src="images/tecnologias/vscode.svg" alt="" width="26" height="26">Visual Studio Code</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Qualidade de software</h3>
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12h-9l-4 4v-4H4zM8.500 10l2.500 2.500 4.500-4.500"/></svg>BDD</li>
+                        <li class="tecnologia"><img src="images/tecnologias/jest.svg" alt="" width="26" height="26">Jest</li>
+                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Testes exploratórios</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Outros conhecimentos</h3>
+                    <p class="habilidades__outros">SQL, AngularJS, SCSS, hardware, redes e ferramentas de IA aplicadas ao desenvolvimento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETOS: para incluir outro, duplique um bloco <article class="projeto"> com a <div> em volta.
+             As imagens são capturas reais das aplicações, em 1120 x 700 -->
+        <section class="secao secao--alternada" id="projetos">
+            <div class="container">
+                <h2 class="secao__titulo">Projetos</h2>
+                <p class="secao__introducao">Projetos de estudo e prática, com código aberto no GitHub.</p>
+
+                <h3 class="projetos__categoria">HTML, CSS e JavaScript</h3>
+                <div class="row g-4 projetos">
+                    <div class="col-md-6 col-xl-4 d-flex">
+                        <article class="projeto">
+                            <div class="projeto__imagem">
+                                <img src="images/projetos/cibo-gustoso.webp" width="1120" height="700" loading="lazy"
+                                     alt="Página inicial do Cibo Gustoso, com menu de navegação e foto de um prato de massa">
+                            </div>
+                            <div class="projeto__conteudo">
+                                <h4 class="projeto__nome">Cibo Gustoso</h4>
+                                <p>Site institucional demonstrativo de restaurante, com apresentação do estabelecimento, cardápio, equipe e navegação entre seções.</p>
+                                <ul class="projeto__funcionalidades">
+                                    <li>Menu lateral com abertura e fechamento em JavaScript</li>
+                                    <li>Cardápio com categorias, pratos e preços</li>
+                                    <li>Formulário de contato com validação nativa</li>
+                                </ul>
+                                <p class="projeto__tecnologias">HTML5, CSS3 e JavaScript</p>
+                                <!-- O trecho "visually-hidden" diferencia os botões repetidos para leitores de tela -->
+                                <div class="projeto__acoes">
+                                    <a class="btn btn-primary" href="https://lucascordeiroserafim.github.io/FE_Impacta/" target="_blank" rel="noopener noreferrer">Ver projeto<span class="visually-hidden"> Cibo Gustoso</span></a>
+                                    <a class="btn btn-outline-light" href="https://github.com/LucasCordeiroSERAFIM/FE_Impacta" target="_blank" rel="noopener noreferrer">Código-fonte<span class="visually-hidden"> de Cibo Gustoso</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4 d-flex">
+                        <article class="projeto">
+                            <div class="projeto__imagem">
+                                <img src="images/projetos/landing-fitness.webp" width="1120" height="700" loading="lazy"
+                                     alt="Landing page com a tela de resumo do aplicativo fitness ao centro">
+                            </div>
+                            <div class="projeto__conteudo">
+                                <h4 class="projeto__nome">Landing Page Fitness</h4>
+                                <p>Landing page de apresentação de um aplicativo fitness, com foco em comunicação visual, apresentação de funcionalidades e experiência do usuário.</p>
+                                <ul class="projeto__funcionalidades">
+                                    <li>Layout com CSS Grid e Flexbox</li>
+                                    <li>Seções que alternam imagem e texto</li>
+                                    <li>Coluna única em telas de até 768 px</li>
+                                </ul>
+                                <p class="projeto__tecnologias">HTML5 e CSS3</p>
+                                <div class="projeto__acoes">
+                                    <a class="btn btn-primary" href="https://lucascordeiroserafim.github.io/-Landing-Page/" target="_blank" rel="noopener noreferrer">Ver projeto<span class="visually-hidden"> Landing Page Fitness</span></a>
+                                    <a class="btn btn-outline-light" href="https://github.com/LucasCordeiroSERAFIM/-Landing-Page" target="_blank" rel="noopener noreferrer">Código-fonte<span class="visually-hidden"> de Landing Page Fitness</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4 d-flex">
+                        <article class="projeto">
+                            <div class="projeto__imagem">
+                                <img src="images/projetos/gerador-senhas.webp" width="1120" height="700" loading="lazy"
+                                     alt="Gerador de senhas com a senha criada, controle de tamanho e opções de caracteres">
+                            </div>
+                            <div class="projeto__conteudo">
+                                <h4 class="projeto__nome">Gerador de Senhas</h4>
+                                <p>Aplicação web interativa para geração de senhas personalizadas, permitindo configurar tamanho, letras maiúsculas, números e símbolos.</p>
+                                <ul class="projeto__funcionalidades">
+                                    <li>Sorteio com o gerador criptográfico do navegador</li>
+                                    <li>Barra que indica a força da senha</li>
+                                    <li>Cópia para a área de transferência</li>
+                                </ul>
+                                <p class="projeto__tecnologias">HTML5, CSS3 e JavaScript</p>
+                                <div class="projeto__acoes">
+                                    <a class="btn btn-primary" href="https://lucascordeiroserafim.github.io/Gerador_de_Senhas/" target="_blank" rel="noopener noreferrer">Ver projeto<span class="visually-hidden"> Gerador de Senhas</span></a>
+                                    <a class="btn btn-outline-light" href="https://github.com/LucasCordeiroSERAFIM/Gerador_de_Senhas" target="_blank" rel="noopener noreferrer">Código-fonte<span class="visually-hidden"> de Gerador de Senhas</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <h3 class="projetos__categoria">Angular e TypeScript</h3>
+                <div class="row g-4 projetos">
+                    <div class="col-md-6 d-flex">
+                        <article class="projeto">
+                            <div class="projeto__imagem">
+                                <img src="images/projetos/pokedex-angular.webp" width="1120" height="700" loading="lazy"
+                                     alt="Pokédex com campo de busca e cartões de Pokémon com nome, tipos e imagem">
+                            </div>
+                            <div class="projeto__conteudo">
+                                <h4 class="projeto__nome">Pokédex Angular</h4>
+                                <p>Aplicação desenvolvida em Angular que consome a PokéAPI, apresenta uma lista de Pokémon, permite pesquisar por nome e visualizar detalhes e estatísticas.</p>
+                                <ul class="projeto__funcionalidades">
+                                    <li>Busca atualizada enquanto o nome é digitado</li>
+                                    <li>Página de detalhes com estatísticas</li>
+                                    <li>Aviso visual quando a API não responde</li>
+                                </ul>
+                                <p class="projeto__tecnologias">Angular, TypeScript, RxJS, SCSS e API REST</p>
+                                <div class="projeto__acoes">
+                                    <a class="btn btn-primary" href="https://lucascordeiroserafim.github.io/PokedexAngular/" target="_blank" rel="noopener noreferrer">Ver projeto<span class="visually-hidden"> Pokédex Angular</span></a>
+                                    <a class="btn btn-outline-light" href="https://github.com/LucasCordeiroSERAFIM/PokedexAngular" target="_blank" rel="noopener noreferrer">Código-fonte<span class="visually-hidden"> de Pokédex Angular</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 d-flex">
+                        <article class="projeto">
+                            <div class="projeto__imagem">
+                                <img src="images/projetos/lista-tarefas.webp" width="1120" height="700" loading="lazy"
+                                     alt="Lista de tarefas com duas tarefas pendentes e uma concluída">
+                            </div>
+                            <div class="projeto__conteudo">
+                                <h4 class="projeto__nome">Lista de Tarefas Angular</h4>
+                                <p>Aplicação de gerenciamento de tarefas desenvolvida em Angular, permitindo adicionar, editar, concluir e excluir tarefas, com armazenamento local utilizando LocalStorage.</p>
+                                <ul class="projeto__funcionalidades">
+                                    <li>Edição da tarefa diretamente na lista</li>
+                                    <li>Confirmação antes de excluir</li>
+                                    <li>Tarefas mantidas após recarregar a página</li>
+                                </ul>
+                                <p class="projeto__tecnologias">Angular, TypeScript, RxJS, SCSS, Jasmine e Karma</p>
+                                <div class="projeto__acoes">
+                                    <a class="btn btn-primary" href="https://lucascordeiroserafim.github.io/ListadeTarefasAngular/" target="_blank" rel="noopener noreferrer">Ver projeto<span class="visually-hidden"> Lista de Tarefas Angular</span></a>
+                                    <a class="btn btn-outline-light" href="https://github.com/LucasCordeiroSERAFIM/ListadeTarefasAngular" target="_blank" rel="noopener noreferrer">Código-fonte<span class="visually-hidden"> de Lista de Tarefas Angular</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA: para incluir outro emprego, duplique um bloco <li class="linha-tempo__item"> -->
+        <section class="secao" id="experiencia">
+            <div class="container">
+                <h2 class="secao__titulo mb-5">Experiência profissional</h2>
+                <ol class="linha-tempo">
+                    <li class="linha-tempo__item">
+                        <!-- <time> informa a data em formato legível por máquinas -->
+                        <p class="linha-tempo__periodo"><time datetime="2024-10">Out/2024</time> – <time datetime="2026-12">Dez/2026</time></p>
+                        <h3 class="linha-tempo__cargo">Desenvolvedor Front-End</h3>
+                        <p class="linha-tempo__empresa">TOTVS, São Paulo, SP</p>
+                        <ul>
+                            <li>Desenvolvimento e manutenção de funcionalidades para a plataforma TOTVS Fluig, utilizando HTML, CSS e JavaScript.</li>
+                            <li>Criação de interfaces com foco em responsividade, usabilidade e clareza na experiência do usuário.</li>
+                        </ul>
+                    </li>
+                    <li class="linha-tempo__item">
+                        <p class="linha-tempo__periodo"><time datetime="2021-08">Ago/2021</time> – <time datetime="2024-10">Out/2024</time></p>
+                        <h3 class="linha-tempo__cargo">Analista I de Desenvolvimento de Software</h3>
+                        <p class="linha-tempo__empresa">TOTVS, São Paulo, SP</p>
+                        <ul>
+                            <li>Atuação no desenvolvimento de softwares e sistemas para integrar, organizar e aprimorar informações de clientes, utilizando o Protheus.</li>
+                        </ul>
+                    </li>
+                    <li class="linha-tempo__item">
+                        <p class="linha-tempo__periodo"><time datetime="2019-03">Mar/2019</time> – <time datetime="2021-08">Ago/2021</time></p>
+                        <h3 class="linha-tempo__cargo">Programador Angular</h3>
+                        <p class="linha-tempo__empresa">Universidade de Sorocaba, Sorocaba, SP</p>
+                        <ul>
+                            <li>Desenvolvimento de sistemas web com Angular, em colaboração com a equipe de engenharia de software.</li>
+                        </ul>
+                    </li>
+                    <li class="linha-tempo__item">
+                        <p class="linha-tempo__periodo"><time datetime="2013-03">Mar/2013</time> – <time datetime="2019-04">Abr/2019</time></p>
+                        <h3 class="linha-tempo__cargo">Analista de Suporte Técnico</h3>
+                        <p class="linha-tempo__empresa">Colégio Dom Aguirre, Sorocaba, SP</p>
+                        <ul>
+                            <li>Suporte técnico e atuação na infraestrutura de TI, incluindo hardware e redes.</li>
+                            <li>Atendimento a usuários e resolução de problemas técnicos.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="secao secao--alternada" id="contato">
+            <div class="container">
+                <h2 class="secao__titulo">Contato</h2>
+                <p class="contato__texto">Estou aberto a novas oportunidades profissionais e desafios na área de desenvolvimento.</p>
+                <!-- WHATSAPP: wa.me + 55 (Brasil) + DDD + número, só dígitos. "text" é a mensagem inicial -->
+                <a class="btn btn-primary btn-lg" href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+                   target="_blank" rel="noopener noreferrer">Vamos conversar?<span class="visually-hidden"> Abrir conversa no WhatsApp</span></a>
+                <ul class="redes" aria-label="Canais de contato">
+                    <li><a href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/" target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/linkedin.png" alt="" width="22" height="22">LinkedIn</a></li>
+                    <li><a href="https://github.com/LucasCordeiroSERAFIM" target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/github.png" alt="" width="22" height="22">GitHub</a></li>
+                    <li><a href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/whatsapp.svg" alt="" width="22" height="22">WhatsApp (15) 99821-2895</a></li>
+                    <li><a href="https://www.instagram.com/luc4z_c0rd31r0/" target="_blank" rel="noopener noreferrer"><img class="icone-branco" src="images/instagram.png" alt="" width="22" height="22">Instagram</a></li>
+                    <li><a href="https://lucascordeiroserafim.github.io/Meu-Perfil/index.html"><img src="images/globo.svg" alt="" width="22" height="22">Portfólio</a></li>
+                    <!-- E-MAIL: troque SEU-EMAIL pelo endereço profissional e retire os sinais de comentário
+                    <li><a href="mailto:SEU-EMAIL">SEU-EMAIL</a></li>
+                    -->
+                </ul>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <div class="container">
-            <p class="mb-0">Desenvolvido por Lucas Serafim Cordeiro</p>
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <!-- O ano é atualizado pelo script.js -->
+            <p class="mb-0">© <span id="ano">2026</span> Desenvolvido por Lucas Serafim Cordeiro.</p>
+            <ul class="redes" aria-label="Redes profissionais">
+                <li><a href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/LucasCordeiroSERAFIM" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
         </div>
     </footer>
 
@@ -140,5 +439,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
             crossorigin="anonymous"></script>
+    <script src="script.js"></script>
 </body>
 </html>
