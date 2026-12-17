@@ -244,6 +244,38 @@ button:focus-visible {
     font-size: 1.0625rem;
 }
 
+/* ---------- Destaques da experiência ---------- */
+.destaques { padding-bottom: clamp(3rem, 6vw, 5rem); }
+
+.destaques__titulo {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-weight: 650;
+}
+
+/* auto-fit: quatro colunas no computador, duas no tablet e uma no celular */
+.destaques__lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.destaques__lista li {
+    padding-top: 1rem;
+    border-top: 2px solid var(--cor-roxo);
+}
+
+.destaques__lista strong {
+    display: block;
+    margin-bottom: .25rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    color: var(--cor-titulo);
+}
+
 /* ---------- Sobre mim ---------- */
 .sobre__texto { max-width: 64ch; font-size: 1.0625rem; }
 .sobre__texto strong { font-weight: 600; color: var(--cor-titulo); }
@@ -315,6 +347,17 @@ button:focus-visible {
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.tecnologia--destaque {
+    background: var(--cor-superficie-alta);
+    border-color: var(--cor-roxo);
+}
+
+.tecnologia--destaque small {
+    margin-left: .35rem;
+    font-size: .875rem;
+    color: var(--cor-roxo);
 }
 
 .habilidades__outros { margin: 0; align-self: center; }

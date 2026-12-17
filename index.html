@@ -15,11 +15,13 @@
 
     <!-- Open Graph: prévia do link ao compartilhar no LinkedIn, WhatsApp etc. A imagem exige endereço completo -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Portfólio de Lucas Serafim Cordeiro">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:url" content="https://lucascordeiroserafim.github.io/Meu-Perfil/">
     <meta property="og:title" content="Lucas Serafim Cordeiro | Desenvolvedor Front-End">
     <meta property="og:description" content="Experiência em JavaScript e TOTVS Fluig, conhecimentos em Angular e TypeScript. Conheça meus projetos.">
     <meta property="og:image" content="https://lucascordeiroserafim.github.io/Meu-Perfil/images/compartilhamento.jpg">
+    <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Lucas Serafim Cordeiro, Desenvolvedor Front-End">
@@ -47,6 +49,8 @@
         "name": "Lucas Serafim Cordeiro",
         "jobTitle": "Desenvolvedor Front-End",
         "url": "https://lucascordeiroserafim.github.io/Meu-Perfil/",
+        "image": "https://lucascordeiroserafim.github.io/Meu-Perfil/images/lucas-cordeiro.webp",
+        "knowsAbout": ["JavaScript", "HTML", "CSS", "TOTVS Fluig", "Angular", "TypeScript", "jQuery", "Testes de software"],
         "sameAs": [
             "https://www.linkedin.com/in/lucas-cordeiro-4a1727116/",
             "https://github.com/LucasCordeiroSERAFIM"
@@ -124,6 +128,19 @@
             </div>
         </section>
 
+        <!-- DESTAQUES: resumo da experiência profissional para leitura rápida -->
+        <section class="destaques" aria-labelledby="titulo-destaques">
+            <div class="container">
+                <h2 class="destaques__titulo" id="titulo-destaques">Destaques da minha experiência profissional</h2>
+                <ul class="destaques__lista">
+                    <li><strong>TOTVS Fluig</strong>Desenvolvimento e manutenção de funcionalidades na plataforma.</li>
+                    <li><strong>Interfaces web</strong>Desenvolvimento com JavaScript, HTML e CSS.</li>
+                    <li><strong>Angular</strong>Experiência anterior como programador na Universidade de Sorocaba.</li>
+                    <li><strong>Qualidade de software</strong>Conhecimento em BDD, Jest e testes exploratórios.</li>
+                </ul>
+            </div>
+        </section>
+
         <!-- SOBRE MIM -->
         <section class="secao secao--alternada" id="sobre">
             <div class="container">
@@ -185,20 +202,20 @@
                 </div>
 
                 <div class="habilidades__grupo">
+                    <h3 class="habilidades__categoria">Plataformas e templates</h3>
+                    <!-- Ícones em SVG nesta página são genéricos, não as marcas oficiais -->
+                    <ul class="habilidades__lista">
+                        <li class="tecnologia tecnologia--destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h5A2.5 2.5 0 0 1 17.5 9v5"/></svg><span>TOTVS Fluig <small>Experiência profissional</small></span></li>
+                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C6 4 7.5 10.5 4 12c3.500 1.500 2 8 5 8M15 4c3 0 1.500 6.500 5 8-3.500 1.500-2 8-5 8"/></svg>Mustache</li>
+                    </ul>
+                </div>
+
+                <div class="habilidades__grupo">
                     <h3 class="habilidades__categoria">Framework e linguagem</h3>
                     <ul class="habilidades__lista">
                         <li class="tecnologia"><img src="images/tecnologias/angular.svg" alt="" width="26" height="26">Angular</li>
                         <li class="tecnologia"><img src="images/tecnologias/typescript.svg" alt="" width="26" height="26">TypeScript</li>
                         <li class="tecnologia"><img src="images/tecnologias/rxjs.svg" alt="" width="26" height="26">RxJS</li>
-                    </ul>
-                </div>
-
-                <div class="habilidades__grupo">
-                    <h3 class="habilidades__categoria">Plataformas e templates</h3>
-                    <!-- Ícones em SVG nesta página são genéricos, não as marcas oficiais -->
-                    <ul class="habilidades__lista">
-                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h5A2.5 2.5 0 0 1 17.5 9v5"/></svg>TOTVS Fluig</li>
-                        <li class="tecnologia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4C6 4 7.5 10.5 4 12c3.500 1.500 2 8 5 8M15 4c3 0 1.500 6.500 5 8-3.500 1.500-2 8-5 8"/></svg>Mustache</li>
                     </ul>
                 </div>
 
@@ -231,8 +248,8 @@
              As imagens são capturas reais das aplicações, em 1120 x 700 -->
         <section class="secao secao--alternada" id="projetos">
             <div class="container">
-                <h2 class="secao__titulo">Projetos</h2>
-                <p class="secao__introducao">Projetos de estudo e prática, com código aberto no GitHub.</p>
+                <h2 class="secao__titulo">Projetos selecionados</h2>
+                <p class="secao__introducao">Uma seleção dos meus projetos de estudo e prática. Veja os demais no <a class="link-light" href="https://github.com/LucasCordeiroSERAFIM?tab=repositories" target="_blank" rel="noopener noreferrer">meu GitHub</a>.</p>
 
                 <h3 class="projetos__categoria">HTML, CSS e JavaScript</h3>
                 <div class="row g-4 projetos">
