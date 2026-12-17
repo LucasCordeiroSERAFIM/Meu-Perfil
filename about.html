@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essencial para a responsividade: usa a largura real da tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título e descrição exibidos nos resultados de busca -->
+    <title>Lucas Serafim Cordeiro | Desenvolvedor Front-End</title>
+    <meta name="description" content="Desenvolvedor Front-End com experiência em sistemas web e na plataforma TOTVS Fluig. HTML, CSS, JavaScript, Bootstrap, Angular e SQL.">
+
+    <!-- Open Graph: prévia do link ao compartilhar no LinkedIn, WhatsApp etc. -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Lucas Serafim Cordeiro | Desenvolvedor Front-End">
+    <meta property="og:description" content="Experiência em sistemas web e interfaces para a plataforma TOTVS Fluig.">
+
+    <!-- Fonte do projeto. O preconnect adianta a conexão e acelera o carregamento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+
+    <!-- Bootstrap 5.3 via CDN. O "integrity" garante que o arquivo não foi alterado -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+
+    <!-- CSS próprio: sempre DEPOIS do Bootstrap, para poder sobrescrevê-lo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Acessibilidade: permite a quem navega por teclado pular o menu -->
+    <a class="visually-hidden-focusable pular-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <!-- MENU: fixo no topo; abaixo de 768px (navbar-expand-md) vira botão "hambúrguer" -->
+    <header class="cabecalho sticky-top">
+        <nav class="navbar navbar-expand-md" aria-label="Menu principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#conteudo">Lucas Cordeiro</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="./index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="./about.html">Sobre mim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#experiencia">Experiência</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#conhecimentos">Conhecimentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- APRESENTAÇÃO: uma coluna no celular, duas a partir de 768px (col-md-*) -->
+        <section class="apresentacao">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-md-7 col-lg-8">
+                        <!-- Apenas um h1 por página: ajuda o SEO e os leitores de tela -->
+                        <h1 class="apresentacao__titulo">Lucas Serafim Cordeiro</h1>
+                        <p class="apresentacao__cargo">Desenvolvedor Front-End</p>
+                        <p class="apresentacao__texto">
+                            Desenvolvo e mantenho sistemas web, com experiência em funcionalidades
+                            e interfaces para a plataforma TOTVS Fluig.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <!-- target="_blank" abre em nova aba; rel="noopener" protege esta página -->
+                            <a class="btn btn-primary btn-lg" href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/"
+                               target="_blank" rel="noopener">Conversar no LinkedIn</a>
+                            <a class="btn btn-outline-primary btn-lg" href="#experiencia">Ver experiência</a>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-lg-4">
+                        <!-- O enquadramento no rosto é feito no CSS; o arquivo original não é alterado -->
+                        <div class="apresentacao__foto">
+                            <img src="images/Imagem.jpg" width="1440" height="1440"
+                                 alt="Lucas Serafim Cordeiro sorrindo, com fones de ouvido no pescoço">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE -->
+        <section class="secao" id="sobre">
+            <div class="container">
+                <div class="row">
+                    <h2 class="secao__titulo col-md-4">Sobre mim</h2>
+                    <div class="col-md-8 secao__texto">
+                        <p>
+                            Trabalho com desenvolvimento de sistemas web desde 2019, com experiência
+                            profissional em Angular, TOTVS Fluig e Protheus. No Front-End, utilizo HTML,
+                            CSS, JavaScript, Bootstrap e jQuery, além de conhecimentos em AngularJS e SQL.
+                        </p>
+                        <p>
+                            Conheço práticas de qualidade de software, como BDD, testes exploratórios e
+                            Jest. Antes do desenvolvimento, atuei com suporte técnico de hardware, redes
+                            e atendimento ao usuário.
+                        </p>
+                        <p class="mb-0">
+                            <strong>Busco oportunidades em desenvolvimento Front-End</strong>, com
+                            interesse também em qualidade e testes de software.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIÊNCIA: para incluir outro emprego, duplique o bloco <article> -->
+        <section class="secao" id="experiencia">
+            <div class="container">
+                <div class="row">
+                    <h2 class="secao__titulo col-md-4">Experiência profissional</h2>
+                    <div class="col-md-8">
+                        <article class="experiencia">
+                            <h3 class="experiencia__cargo">Desenvolvedor Front-End</h3>
+                            <p class="experiencia__empresa">TOTVS, Sorocaba, SP</p>
+                            <!-- <time> informa a data em formato legível por máquinas -->
+                            <p class="experiencia__periodo">
+                                <time datetime="2024-10">Out/2024</time> – <time datetime="2026-12">Dez/2026</time>
+                            </p>
+                            <ul class="experiencia__lista">
+                                <li>Desenvolvimento e manutenção de funcionalidades para a plataforma TOTVS Fluig, utilizando HTML, CSS e JavaScript.</li>
+                                <li>Criação de interfaces com foco em responsividade, usabilidade e clareza na experiência do usuário.</li>
+                            </ul>
+                        </article>
+                        <article class="experiencia">
+                            <h3 class="experiencia__cargo">Analista I de Desenvolvimento de Software</h3>
+                            <p class="experiencia__empresa">TOTVS, São Paulo, SP</p>
+                            <p class="experiencia__periodo">
+                                <time datetime="2021-08">Ago/2021</time> – <time datetime="2024-10">Out/2024</time>
+                            </p>
+                            <ul class="experiencia__lista">
+                                <li>Atuação no desenvolvimento de softwares e sistemas para integrar, organizar e aprimorar informações de clientes, utilizando o Protheus.</li>
+                            </ul>
+                        </article>
+                        <article class="experiencia">
+                            <h3 class="experiencia__cargo">Programador Angular</h3>
+                            <p class="experiencia__empresa">Universidade de Sorocaba, Sorocaba, SP</p>
+                            <p class="experiencia__periodo">
+                                <time datetime="2019-03">Mar/2019</time> – <time datetime="2021-08">Ago/2021</time>
+                            </p>
+                            <ul class="experiencia__lista">
+                                <li>Desenvolvimento de sistemas web com Angular, em colaboração com a equipe de engenharia de software.</li>
+                            </ul>
+                        </article>
+                        <article class="experiencia">
+                            <h3 class="experiencia__cargo">Analista de Suporte Técnico</h3>
+                            <p class="experiencia__empresa">Colégio Dom Aguirre, Sorocaba, SP</p>
+                            <p class="experiencia__periodo">
+                                <time datetime="2013-03">Mar/2013</time> – <time datetime="2019-04">Abr/2019</time>
+                            </p>
+                            <ul class="experiencia__lista">
+                                <li>Suporte técnico e atuação na infraestrutura de TI, incluindo hardware e redes.</li>
+                                <li>Atendimento a usuários e resolução de problemas técnicos.</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONHECIMENTOS: lista de definição, <dt> é a área e <dd> são os itens -->
+        <section class="secao" id="conhecimentos">
+            <div class="container">
+                <div class="row">
+                    <h2 class="secao__titulo col-md-4">Conhecimentos</h2>
+                    <div class="col-md-8">
+                        <dl class="conhecimentos">
+                            <div class="conhecimentos__grupo">
+                                <dt>Linguagens</dt>
+                                <dd>HTML, CSS, JavaScript e SQL</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Frameworks e bibliotecas</dt>
+                                <dd>Bootstrap, Angular, AngularJS e jQuery</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Plataformas</dt>
+                                <dd>TOTVS Fluig e Protheus</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Qualidade e testes</dt>
+                                <dd>Jest (testes unitários), BDD e testes exploratórios</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Suporte técnico</dt>
+                                <dd>Hardware, redes e atendimento ao usuário</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Outros</dt>
+                                <dd>Engenharia de software e ferramentas de IA aplicadas ao desenvolvimento</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMAÇÃO E IDIOMAS -->
+        <section class="secao" id="formacao">
+            <div class="container">
+                <div class="row">
+                    <h2 class="secao__titulo col-md-4">Formação e idiomas</h2>
+                    <div class="col-md-8">
+                        <h3 class="experiencia__cargo">Bacharelado em Engenharia da Computação</h3>
+                        <p class="experiencia__empresa">Universidade de Sorocaba, Sorocaba, SP</p>
+                        <p class="experiencia__periodo">
+                            <time datetime="2013">2013</time> – <time datetime="2018">2018</time>
+                        </p>
+                        <dl class="conhecimentos mt-4">
+                            <div class="conhecimentos__grupo">
+                                <dt>Português</dt>
+                                <dd>Nativo</dd>
+                            </div>
+                            <div class="conhecimentos__grupo">
+                                <dt>Inglês</dt>
+                                <dd>Intermediário</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="contato" id="contato">
+            <div class="container">
+                <h2 class="contato__titulo">Vamos conversar?</h2>
+                <p class="contato__texto">Estou disponível para falar sobre vagas e projetos em Front-End.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-light btn-lg" href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/"
+                       target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="btn btn-outline-light btn-lg" href="https://github.com/LucasCordeiroSERAFIM"
+                       target="_blank" rel="noopener">GitHub</a>
+                    <!-- WHATSAPP: wa.me + 55 (Brasil) + DDD + número, só dígitos. "text" é a mensagem inicial -->
+                    <a class="btn btn-outline-light btn-lg" href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+                       target="_blank" rel="noopener">WhatsApp (15) 99821-2895</a>
+                    <a class="btn btn-outline-light btn-lg" href="https://www.instagram.com/luc4z_c0rd31r0/"
+                       target="_blank" rel="noopener">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p class="mb-0">Desenvolvido por Lucas Serafim Cordeiro</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript do Bootstrap: necessário para abrir e fechar o menu no celular -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+</body>
+</html>

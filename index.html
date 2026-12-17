@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Essencial para a responsividade: usa a largura real da tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: título e descrição exibidos nos resultados de busca -->
+    <title>Portfólio de Lucas Serafim Cordeiro | Front-End</title>
+    <meta name="description" content="Portfólio de Lucas Serafim Cordeiro, desenvolvedor Front-End com experiência em sistemas web e na plataforma TOTVS Fluig.">
+
+    <!-- Open Graph: prévia do link ao compartilhar no LinkedIn, WhatsApp etc. -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Portfólio de Lucas Serafim Cordeiro">
+    <meta property="og:description" content="Desenvolvedor Front-End com experiência em sistemas web e na plataforma TOTVS Fluig.">
+
+    <!-- Fonte do projeto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+
+    <!-- Bootstrap 5.3 via CDN -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous">
+
+    <!-- CSS próprio, compartilhado com about.html: sempre depois do Bootstrap -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Acessibilidade: permite a quem navega por teclado pular o menu -->
+    <a class="visually-hidden-focusable pular-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <!-- CABEÇALHO: mesmo menu da página about.html. Ao alterar um, altere o outro -->
+    <header class="cabecalho sticky-top">
+        <nav class="navbar navbar-expand-md" aria-label="Menu principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="./index.html">Lucas Cordeiro</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                        aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav ms-auto">
+                        <!-- "active" destaca a página atual; aria-current informa o leitor de tela -->
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="./index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./about.html">Sobre mim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./about.html#experiencia">Experiência</a></li>
+                        <li class="nav-item"><a class="nav-link" href="./about.html#conhecimentos">Conhecimentos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- APRESENTAÇÃO: primeiro as informações, depois a foto.
+             No celular a foto fica abaixo do texto; a partir de 768px, à direita -->
+        <section class="apresentacao">
+            <div class="container">
+                <div class="row align-items-center gy-5">
+                    <div class="col-md-7 col-lg-8">
+                        <h1 class="apresentacao__titulo apresentacao__titulo--frase">
+                            Eleve seu negócio digital a outro nível
+                            <span class="apresentacao__destaque">com um Front-end de qualidade</span>
+                        </h1>
+                        <p class="apresentacao__texto mt-4">
+                            Olá! Sou Lucas Serafim Cordeiro, desenvolvedor Front-End. Crio e mantenho
+                            sistemas web com HTML, CSS e JavaScript.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a class="btn btn-primary btn-lg" href="./about.html">Conhecer meu perfil</a>
+                            <a class="btn btn-outline-primary btn-lg" href="#contato">Entrar em contato</a>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-lg-4">
+                        <!-- Atenção à extensão: o arquivo é .jpg (o código antigo chamava .png) -->
+                        <div class="apresentacao__foto">
+                            <img src="images/Imagem.jpg" width="1440" height="1440"
+                                 alt="Lucas Serafim Cordeiro sorrindo, com fones de ouvido no pescoço">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O QUE EU FAÇO: três colunas no computador, empilhadas no celular -->
+        <section class="secao" id="atuacao">
+            <div class="container">
+                <h2 class="secao__titulo mb-4">O que eu faço</h2>
+                <div class="row gy-4 gx-lg-5">
+                    <div class="col-md-4">
+                        <h3 class="atuacao__titulo">Interfaces web</h3>
+                        <p class="mb-0">Páginas e sistemas responsivos, com foco em usabilidade e clareza para o usuário.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="atuacao__titulo">TOTVS Fluig</h3>
+                        <p class="mb-0">Desenvolvimento e manutenção de funcionalidades e interfaces para a plataforma.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h3 class="atuacao__titulo">Qualidade de software</h3>
+                        <p class="mb-0">Conhecimentos em BDD, testes exploratórios e Jest.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO E REDES -->
+        <section class="contato" id="contato">
+            <div class="container">
+                <h2 class="contato__titulo">Acesse minhas redes</h2>
+                <p class="contato__texto">Estou disponível para falar sobre vagas e projetos em Front-End.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <!-- alt vazio: o ícone é decorativo, pois o nome da rede já está escrito ao lado -->
+                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://www.linkedin.com/in/lucas-cordeiro-4a1727116/"
+                       target="_blank" rel="noopener"><img src="images/linkedin.png" alt="" width="24" height="24">LinkedIn</a>
+                    <!-- WHATSAPP: wa.me + 55 (Brasil) + DDD + número, só dígitos. "text" é a mensagem inicial -->
+                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://wa.me/5515998212895?text=Ol%C3%A1%2C%20Lucas!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+                       target="_blank" rel="noopener"><img src="images/whatsapp.svg" alt="" width="24" height="24">WhatsApp (15) 99821-2895</a>
+                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://github.com/LucasCordeiroSERAFIM"
+                       target="_blank" rel="noopener"><img src="images/github.png" alt="" width="24" height="24">GitHub</a>
+                    <a class="btn btn-outline-light btn-lg contato__rede" href="https://www.instagram.com/luc4z_c0rd31r0/"
+                       target="_blank" rel="noopener"><img src="images/instagram.png" alt="" width="24" height="24">Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p class="mb-0">Desenvolvido por Lucas Serafim Cordeiro</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript do Bootstrap: necessário para abrir e fechar o menu no celular -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+            crossorigin="anonymous"></script>
+</body>
+</html>

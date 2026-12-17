@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Estilos próprios do portfólio, complementares ao Bootstrap 5.3.
+   Nomes de classe no padrão BEM: bloco__elemento
+   ========================================================================== */
+
+/* Variáveis: para mudar a identidade visual, altere as cores só aqui */
+:root {
+    --cor-azul: #1f3f96;
+    --cor-azul-escuro: #14265c;
+    --cor-azul-claro: #e9eef9;
+    --cor-texto: #1c2333;
+    --cor-texto-suave: #535c70;
+    --cor-linha: #d5dbe8;
+}
+
+/* Rolagem suave só para quem não pediu menos movimento no sistema */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+body {
+    font-family: "Archivo", system-ui, sans-serif;
+    color: var(--cor-texto);
+    line-height: 1.65;
+}
+
+/* Compensa o menu fixo, para ele não cobrir o título ao clicar em uma âncora */
+[id] { scroll-margin-top: 4.5rem; }
+
+/* Contorno visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #f0a92b;
+    outline-offset: 3px;
+}
+
+.pular-link {
+    position: absolute;
+    z-index: 1100;
+    padding: .75rem 1rem;
+    background: #fff;
+}
+
+/* ---------- Botões: o Bootstrap 5.3 permite trocar as cores por variáveis ---------- */
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: .375rem;
+}
+
+.btn-lg { --bs-btn-font-size: 1.0625rem; --bs-btn-padding-y: .7rem; }
+
+.btn-primary {
+    --bs-btn-bg: var(--cor-azul);
+    --bs-btn-border-color: var(--cor-azul);
+    --bs-btn-hover-bg: var(--cor-azul-escuro);
+    --bs-btn-hover-border-color: var(--cor-azul-escuro);
+    --bs-btn-active-bg: var(--cor-azul-escuro);
+    --bs-btn-active-border-color: var(--cor-azul-escuro);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--cor-azul);
+    --bs-btn-border-color: var(--cor-azul);
+    --bs-btn-hover-bg: var(--cor-azul);
+    --bs-btn-hover-border-color: var(--cor-azul);
+    --bs-btn-active-bg: var(--cor-azul);
+    --bs-btn-active-border-color: var(--cor-azul);
+}
+
+.contato .btn-light { --bs-btn-color: var(--cor-azul-escuro); }
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+    background: #fff;
+    border-bottom: 1px solid var(--cor-linha);
+}
+
+.cabecalho .navbar {
+    --bs-navbar-brand-color: var(--cor-azul-escuro);
+    --bs-navbar-brand-hover-color: var(--cor-azul);
+    --bs-navbar-color: var(--cor-texto-suave);
+    --bs-navbar-hover-color: var(--cor-azul);
+    --bs-navbar-active-color: var(--cor-azul);
+    --bs-navbar-nav-link-padding-x: .85rem;
+}
+
+.cabecalho .nav-link.active { font-weight: 600; }
+
+/* ---------- Apresentação ---------- */
+.apresentacao {
+    padding-block: clamp(2.5rem, 7vw, 5.5rem);
+    background: var(--cor-azul-claro);
+}
+
+/* clamp(mínimo, ideal, máximo): a fonte acompanha a tela sem media query */
+.apresentacao__titulo {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    color: var(--cor-azul-escuro);
+}
+
+.apresentacao__cargo {
+    margin: 1.25rem 0 .5rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+    font-weight: 600;
+    color: var(--cor-azul);
+}
+
+.apresentacao__texto {
+    max-width: 46ch;
+    font-size: 1.125rem;
+}
+
+/* Moldura da foto: esconde o que passa da borda (overflow) e mantém a proporção 4:5 */
+.apresentacao__foto {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: .75rem;
+}
+
+/* Amplia e desloca a foto para centralizar o rosto.
+   Ao trocar por um retrato já enquadrado, use apenas:
+   width: 100%; height: 100%; object-fit: cover; */
+.apresentacao__foto img {
+    position: absolute;
+    top: -16.5%;
+    left: -52%;
+    width: 156.5%;
+    height: auto;
+}
+
+/* ---------- Seções de conteúdo ---------- */
+.secao { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+
+/* Linha divisória somente entre seções vizinhas */
+.secao + .secao > .container::before {
+    content: "";
+    display: block;
+    margin-bottom: clamp(2.75rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--cor-linha);
+}
+.secao + .secao { padding-top: 0; }
+
+.secao__titulo {
+    margin-bottom: 1.25rem;
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cor-azul-escuro);
+}
+
+.secao__texto { font-size: 1.125rem; }
+.secao__texto p { max-width: 62ch; }
+
+/* ---------- Experiência ---------- */
+.experiencia + .experiencia { margin-top: 2.5rem; }
+
+.experiencia__cargo {
+    margin-bottom: .25rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+.experiencia__empresa { margin-bottom: 0; font-weight: 500; }
+.experiencia__periodo { color: var(--cor-texto-suave); }
+
+.experiencia__lista {
+    max-width: 62ch;
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+}
+
+.experiencia__lista li + li { margin-top: .6rem; }
+.experiencia__lista li::marker { color: var(--cor-azul); }
+
+/* ---------- Conhecimentos ---------- */
+.conhecimentos { margin-bottom: 0; }
+.conhecimentos__grupo + .conhecimentos__grupo { margin-top: 1.25rem; }
+.conhecimentos dt { font-weight: 600; }
+.conhecimentos dd { margin-bottom: 0; color: var(--cor-texto-suave); }
+
+/* A partir de 992px, área e itens ficam lado a lado */
+@media (min-width: 992px) {
+    .conhecimentos__grupo {
+        display: grid;
+        grid-template-columns: 15rem 1fr;
+    }
+}
+
+/* ---------- Contato e rodapé ---------- */
+.contato {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background: var(--cor-azul-escuro);
+    color: #fff;
+}
+
+.contato__titulo {
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+
+.contato__texto { margin-bottom: 1.75rem; font-size: 1.125rem; }
+
+.rodape {
+    padding-block: 1.5rem;
+    font-size: .9375rem;
+    color: var(--cor-texto-suave);
+}
+
+/* ---------- Página inicial (index.html) ---------- */
+/* Variação do título para uma frase longa: letra menor e linha mais larga */
+.apresentacao__titulo--frase {
+    max-width: 19ch;
+    font-size: clamp(2.125rem, 4.8vw, 3.75rem);
+    line-height: 1.08;
+}
+
+.apresentacao__destaque { color: #2f5fd0; }
+
+.atuacao__titulo {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cor-azul);
+}
+
+/* Alinha o ícone ao nome da rede social */
+.contato__rede {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.contato__rede:hover { --bs-btn-hover-color: var(--cor-azul-escuro); }
